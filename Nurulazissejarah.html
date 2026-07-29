@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dampak Kolonialisme di Bidang Teknologi & Komunikasi</title>
+    <style>
+        :root {
+            --primary: #3b2313;
+            --accent: #8c3b2b;
+            --bg: #f2e9d8;
+            --card-bg: #faf3e8;
+            --text: #2b1f17;
+            --border: #c4b099;
+            --gold: #d4af37;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Georgia', 'Times New Roman', serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            /* Watermark Garuda Pancasila Dinaikkan Pas ke Belakang Judul */
+            background-image: 
+                url('https://upload.wikimedia.org/wikipedia/commons/9/90/National_emblem_of_Indonesia_Garuda_Pancasila.svg'),
+                radial-gradient(#d1bfab 1px, transparent 1px),
+                linear-gradient(to bottom, #e8dabf, #f2e9d8);
+            background-repeat: no-repeat, repeat, no-repeat;
+            background-position: center 20px, center, center; /* Posisi dinaikkan ke top 20px */
+            background-size: 380px auto, 20px 20px, 100% 100%;
+            background-attachment: fixed, scroll, scroll;
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* HEADER TANPA BACKGROUND COKELAT (TRANSPARAN) */
+        header {
+            background: transparent;
+            color: var(--primary);
+            padding: 2.5rem 1rem 1.8rem 1rem;
+            text-align: center;
+            position: relative;
+            margin: 0;
+            display: block;
+        }
+
+        header h1 {
+            font-size: 2rem;
+            margin-bottom: 0.4rem;
+            letter-spacing: 1px;
+            color: #2b180c;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        header p {
+            font-style: italic;
+            color: var(--accent);
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        /* TEKS BERJALAN */
+        .marquee-container {
+            background-color: #2b180c;
+            color: #f2c94c;
+            border-top: 2px solid var(--accent);
+            border-bottom: 2px solid var(--accent);
+            overflow: hidden;
+            white-space: nowrap;
+            padding: 7px 0;
+            font-size: 0.95rem;
+            font-weight: bold;
+            margin: 0;
+            display: block;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+        }
+
+        .marquee-text {
+            display: inline-block;
+            padding-left: 100%;
+            animation: marquee 18s linear infinite;
+        }
+
+        @keyframes marquee {
+            0%   { transform: translate(0, 0); }
+            100% { transform: translate(-100%, 0); }
+        }
+
+        /* NAVIGASI MENU (FIT LAYAR, TANPA DIGESER) */
+        nav {
+            background-color: var(--primary);
+            display: flex;
+            flex-direction: row;
+            justify-content: space-between;
+            align-items: stretch;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            margin: 0;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        nav button {
+            background: none;
+            border: none;
+            color: #e8dabf;
+            padding: 0.8rem 0.4rem;
+            font-size: 0.95rem;
+            font-weight: bold;
+            font-family: inherit;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            flex: 1;
+            text-align: center;
+            word-wrap: break-word;
+        }
+
+        nav button:hover {
+            background-color: var(--accent);
+            color: #ffffff;
+        }
+
+        nav button.active {
+            background-color: var(--accent);
+            color: #ffffff;
+            border-bottom: 3px solid #f2c94c;
+        }
+
+        /* CONTAINER UTAMA */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .page {
+            display: none;
+            background: rgba(250, 243, 232, 0.94);
+            backdrop-filter: blur(2px);
+            padding: 2rem;
+            border-radius: 0 0 6px 6px;
+            border: 1px solid var(--border);
+            border-top: none;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 0.4rem;
+            text-transform: uppercase;
+            font-size: 1.4rem;
+        }
+
+        h3 {
+            color: var(--primary);
+            margin: 1.2rem 0 0.4rem 0;
+        }
+
+        p {
+            margin-bottom: 0.8rem;
+            text-align: justify;
+        }
+
+        .highlight-box {
+            background-color: rgba(238, 224, 203, 0.9);
+            border-left: 5px solid var(--accent);
+            border-right: 1px solid var(--border);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem;
+            margin: 1.2rem 0;
+            border-radius: 2px;
+        }
+
+        /* TABEL TANPA SCROLLBAR */
+        .table-wrapper {
+            width: 100%;
+            margin: 1.2rem 0;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            overflow: hidden;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: rgba(255, 255, 255, 0.95);
+            font-size: 0.95rem;
+            text-align: left;
+            table-layout: fixed;
+        }
+
+        th {
+            background-color: var(--primary);
+            color: #f4eae1;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 0.85rem;
+            padding: 0.7rem 0.6rem;
+            border-bottom: 3px solid var(--accent);
+            word-wrap: break-word;
+        }
+
+        td {
+            padding: 0.7rem 0.6rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+            vertical-align: top;
+            word-wrap: break-word;
+        }
+
+        tr:nth-child(even) {
+            background-color: rgba(252, 248, 242, 0.95);
+        }
+
+        tr:nth-child(odd) {
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        tr:hover {
+            background-color: #f3e5d3;
+        }
+
+        td:first-child {
+            font-weight: bold;
+            color: var(--accent);
+            width: 25%;
+            background-color: rgba(140, 59, 43, 0.03);
+        }
+
+        td:nth-child(2), td:nth-child(3) {
+            width: 37.5%;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1.5rem;
+            background-color: var(--primary);
+            color: #d8c2af;
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            border-top: 3px solid var(--accent);
+        }
+
+        @media (max-width: 600px) {
+            body {
+                background-position: center 10px, center, center;
+                background-size: 260px auto, 20px 20px, 100% 100%;
+            }
+            header {
+                padding: 1.8rem 0.8rem 1.2rem 0.8rem;
+            }
+            header h1 {
+                font-size: 1.4rem;
+            }
+            nav button {
+                padding: 0.6rem 0.2rem;
+                font-size: 0.75rem;
+                line-height: 1.2;
+            }
+            .page {
+                padding: 1.2rem 0.8rem;
+            }
+            table {
+                font-size: 0.8rem;
+            }
+            th, td {
+                padding: 0.5rem 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Dampak Kolonialisme di Bidang Teknologi & Komunikasi</h1>
+        <p>Jejak Infrastruktur Modernisasi Era Hindia Belanda di Nusantara</p>
+    </header>
+
+    <!-- TEKS BERJALAN IDENTITAS -->
+    <div class="marquee-container">
+        <div class="marquee-text">
+            &#9733; Nama: Nurul Azis &nbsp;|&nbsp; Kelas: 11 TJKT 3 &nbsp;|&nbsp; Portal Edukasi Sejarah Teknologi & Komunikasi Nusantara &#9733;
+        </div>
+    </div>
+
+    <!-- MENU NAVIGASI KIRI KE KANAN -->
+    <nav>
+        <button class="nav-btn active" onclick="openPage('hal1', this)">Halaman 1<br><small>Telegram</small></button>
+        <button class="nav-btn" onclick="openPage('hal2', this)">Halaman 2<br><small>Jalan & Kereta Api</small></button>
+        <button class="nav-btn" onclick="openPage('hal3', this)">Halaman 3<br><small>Perbandingan Internet</small></button>
+    </nav>
+
+    <div class="container">
+        <!-- HALAMAN 1 -->
+        <section id="hal1" class="page active">
+            <h2>Halaman 1: Sejarah Telegram Masa Belanda</h2>
+            <p>Penggunaan telegraf elektromagnetik dan telegram pertama kali diperkenalkan di Hindia Belanda pada pertengahan abad ke-19. Jalur telegraf pertama dibuka pada <strong>23 Oktober 1856</strong> yang menghubungkan Batavia (Jakarta) dengan Buitenzorg (Bogor).</p>
+            
+            <p>Sejak saat itu, jaringan telegraf kabel memanjang dengan cepat melintasi Pulau Jawa untuk mengaitkan pusat-pusat administrasi dan perdagangan kolonial. Pada tahun 1871, Hindia Belanda terhubung ke jaringan internasional kabel bawah laut yang membentang dari Eropa menuju Banyuwangi.</p>
+
+            <div class="highlight-box">
+                <strong>Tujuan Utama Komunikasi Kolonial:</strong>
+                <ul style="margin-left: 1.2rem; margin-top: 0.5rem;">
+                    <li><strong>Efisiensi Birokrasi:</strong> Menyampaikan perintah secara instan dari pusat pemerintahan di Batavia ke daerah-daerah.</li>
+                    <li><strong>Eksploitasi Ekonomi:</strong> Memantau pasokan dan arus penjualan komoditas ekspor Tanam Paksa (Kopi, Gula, Teh).</li>
+                    <li><strong>Kendali Militer:</strong> Mempercepat mobilisasi pasukan saat meredam perlawanan atau pemberontakan rakyat lokal.</li>
+                </ul>
+            </div>
+            <p>Meski ditujukan terutama untuk kepentingan pemerintah kolonial, teknologi telegram meletakkan fondasi pertama jaringan telekomunikasi nasional Indonesia yang kelak dikelola oleh Telkom.</p>
+        </section>
+
+        <!-- HALAMAN 2 -->
+        <section id="hal2" class="page">
+            <h2>Halaman 2: Jalan Raya & Jaringan Kereta Api</h2>
+            <p>Pengembangan jalur transportasi darat merupakan tulang punggung sistem logistik kolonial. Dua proyek infrastruktur terbesar di antaranya adalah Jalan Raya Pos dan pembangunan jaringan kereta api.</p>
+
+            <h3>1. Jalan Raya Pos (Grote Postweg)</h3>
+            <p>Dibangun di bawah kepemimpinan Gubernur Jenderal Herman Willem Daendels (1808–1811), jalan sepanjang ±1.000 km dari Anyer hingga Panarukan ini dibangun menggunakan kerja paksa (rodi). Selain sebagai jalur militer untuk mempertahankan Jawa dari serangan Inggris, jalan ini memangkas waktu pengiriman surat pos dan mobilisasi komoditas dari berminggu-minggu menjadi hitungan hari.</p>
+
+            <h3>2. Jaringan Kereta Api</h3>
+            <p>Pembangunan jalur kereta api pertama dimulai pada <strong>17 Juni 1864</strong> di Kemijen, Semarang oleh perusahaan swasta <em>Nederlandsch-Indische Spoorweg Maatschappij</em> (NISM). Jalur ini dirancang khusus untuk mengangkut hasil bumi dari daerah pedalaman menuju pelabuhan.</p>
+
+            <div class="highlight-box">
+                <strong>Dampak Sosial-Ekonomi Kereta Api:</strong>
+                <p style="margin-bottom:0;">Meski awalnya dibangun demi mengeruk kekayaan alam Nusantara, jaringan rel ini membuka isolasi wilayah-wilayah terpencil, memicu munculnya kota-kota baru, serta mempercepat integrasi ekonomi antarwilayah di Jawa dan Sumatra.</p>
+            </div>
+        </section>
+
+        <!-- HALAMAN 3 -->
+        <section id="hal3" class="page">
+            <h2>Halaman 3: Perbandingan Internet Sekarang vs Sistem Komunikasi Kolonial</h2>
+            <p>Terdapat lompatan teknologi yang sangat besar antara sistem komunikasi pada era kolonial Belanda dengan era digital modern saat ini.</p>
+
+            <!-- TABEL TANPA SCROLLBAR -->
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Fitur / Sisi</th>
+                            <th>Era Kolonial (Telegraf)</th>
+                            <th>Era Modern (Internet)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Media & Alat</td>
+                            <td>Kabel tembaga, kode Morse, kertas telegram.</td>
+                            <td>Serat optik, satelit, smartphone, Wi-Fi.</td>
+                        </tr>
+                        <tr>
+                            <td>Kecepatan</td>
+                            <td>Hitungan jam - hari (karakter terbatas).</td>
+                            <td>Real-time / Instant (hitungan detik).</td>
+                        </tr>
+                        <tr>
+                            <td>Aksesibilitas</td>
+                            <td>Eksklusif (Pemerintah & militer).</td>
+                            <td>Inklusif (Masyarakat umum).</td>
+                        </tr>
+                        <tr>
+                            <td>Bentuk Pesan</td>
+                            <td>Teks pendek berbasis kata.</td>
+                            <td>Teks, suara, gambar, & video.</td>
+                        </tr>
+                        <tr>
+                            <td>Tujuan Utama</td>
+                            <td>Eksploitasi ekonomi & kendali politik.</td>
+                            <td>Informasi, edukasi, & hiburan.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3>Penjabaran Sistem Komunikasi Masa Kolonial</h3>
+            <p>Sistem komunikasi masa kolonial bersifat <strong>sentralistik dan restriktif</strong>. Pemerintah Hindia Belanda memonopoli arus informasi. Informasi bergerak secara hierarkis dari Batavia ke daerah-daerah atau dari wilayah jajahan ke ibu kota Kerajaan Belanda di Eropa. Kerangka kerja ini meletakkan pondasi awal sistem komunikasi terpusat yang di kemudian hari dinasionalisasi oleh pemerintah Indonesia pasca-kemerdekaan.</p>
+        </section>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Edukasi Sejarah Teknologi Indonesia | Nurul Azis (11 TJKT 3)</p>
+    </footer>
+
+    <script>
+        function openPage(pageId, btnElement) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+
+            const buttons = document.querySelectorAll('.nav-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            document.getElementById(pageId).classList.add('active');
+            btnElement.classList.add('active');
+        }
+    </script>
+</body>
+</html>
